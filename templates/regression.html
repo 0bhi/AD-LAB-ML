@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Price Prediction - ML Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <div class="noise-overlay"></div>
+    
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">⚡</span>
+            <span class="brand-text">ML Lab</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/classification" class="nav-link">Classification</a>
+            <a href="/regression" class="nav-link active">Regression</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div class="page-header">
+            <h1 class="page-title">
+                <span class="emoji-icon">📈</span>
+                Stock Price Prediction
+            </h1>
+            <p class="page-subtitle">Predict future stock prices using Linear Regression and LSTM models</p>
+        </div>
+
+        <div class="regression-container">
+            <div class="controls-section">
+                <div class="control-card">
+                    <h3 class="control-title">Stock Selection</h3>
+                    
+                    <div class="input-group">
+                        <label class="input-label">Stock Ticker</label>
+                        <div class="ticker-input-wrapper">
+                            <input type="text" id="tickerInput" class="ticker-input" value="AAPL" placeholder="e.g., AAPL, GOOGL, MSFT">
+                            <div class="ticker-suggestions" id="tickerSuggestions">
+                                <div class="suggestion" data-ticker="AAPL">AAPL - Apple Inc.</div>
+                                <div class="suggestion" data-ticker="GOOGL">GOOGL - Alphabet Inc.</div>
+                                <div class="suggestion" data-ticker="MSFT">MSFT - Microsoft Corp.</div>
+                                <div class="suggestion" data-ticker="AMZN">AMZN - Amazon.com Inc.</div>
+                                <div class="suggestion" data-ticker="TSLA">TSLA - Tesla Inc.</div>
+                                <div class="suggestion" data-ticker="META">META - Meta Platforms</div>
+                                <div class="suggestion" data-ticker="NVDA">NVDA - NVIDIA Corp.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Prediction Days</label>
+                        <div class="days-slider">
+                            <input type="range" id="daysSlider" min="1" max="30" value="7">
+                            <span class="days-value" id="daysValue">7 days</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Select Model</label>
+                        <div class="model-options regression-models">
+                            <button class="model-btn active" data-model="linear">Linear Regression</button>
+                            <button class="model-btn" data-model="lstm">LSTM</button>
+                            <button class="model-btn all-btn" data-model="all">Compare Both</button>
+                        </div>
+                    </div>
+
+                    <button class="predict-btn" id="predictBtn">
+                        <span class="btn-text">Predict Prices</span>
+                        <span class="btn-loader" style="display: none;"></span>
+                    </button>
+                </div>
+
+                <div class="stock-info-card" id="stockInfoCard" style="display: none;">
+                    <h3 class="info-title">Current Stock Info</h3>
+                    <div class="stock-price">
+                        <span class="price-label">Current Price</span>
+                        <span class="price-value" id="currentPrice">$0.00</span>
+                    </div>
+                    <div class="stock-ticker" id="stockTicker">AAPL</div>
+                </div>
+
+                <div class="predictions-card" id="predictionsCard" style="display: none;">
+                    <h3 class="predictions-title">Price Predictions</h3>
+                    <div class="predictions-list" id="predictionsList"></div>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Stock Price Chart</h3>
+                        <div class="chart-legend" id="chartLegend"></div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="stockChart"></canvas>
+                    </div>
+                    <div class="chart-placeholder" id="chartPlaceholder">
+                        <div class="placeholder-icon">📊</div>
+                        <p>Enter a stock ticker and click "Predict Prices" to see the chart</p>
+                    </div>
+                </div>
+
+                <div class="comparison-card" id="comparisonCard" style="display: none;">
+                    <h3 class="comparison-title">Model Comparison</h3>
+                    <div class="comparison-grid" id="comparisonGrid"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/regression.js"></script>
+</body>
+</html>
+

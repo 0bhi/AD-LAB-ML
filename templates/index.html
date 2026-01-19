@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Lab - Classification & Regression</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <div class="noise-overlay"></div>
+    
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">⚡</span>
+            <span class="brand-text">ML Lab</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link active">Home</a>
+            <a href="/classification" class="nav-link">Classification</a>
+            <a href="/regression" class="nav-link">Regression</a>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-gradient">Machine Learning</span>
+                <br>
+                <span class="title-white">Laboratory</span>
+            </h1>
+            <p class="hero-subtitle">
+                Explore the power of AI with image classification and stock price prediction models
+            </p>
+            
+            <div class="cards-container">
+                <a href="/classification" class="feature-card">
+                    <div class="card-icon">🐱🐶</div>
+                    <h2 class="card-title">Image Classification</h2>
+                    <p class="card-description">
+                        Classify images as cats or dogs using SVM, Random Forest, 
+                        Logistic Regression, CNN, and K-means models
+                    </p>
+                    <div class="card-models">
+                        <span class="model-tag">SVM</span>
+                        <span class="model-tag">Random Forest</span>
+                        <span class="model-tag">CNN</span>
+                        <span class="model-tag">+2 more</span>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </a>
+
+                <a href="/regression" class="feature-card">
+                    <div class="card-icon">📈</div>
+                    <h2 class="card-title">Stock Prediction</h2>
+                    <p class="card-description">
+                        Predict future stock prices using Linear Regression 
+                        and LSTM deep learning models
+                    </p>
+                    <div class="card-models">
+                        <span class="model-tag">Linear Regression</span>
+                        <span class="model-tag">LSTM</span>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <span class="tech-label">Powered by</span>
+            <div class="tech-icons">
+                <span class="tech-item">Python</span>
+                <span class="tech-item">TensorFlow</span>
+                <span class="tech-item">Scikit-learn</span>
+                <span class="tech-item">Flask</span>
+                <span class="tech-item">OpenCV</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Machine Learning Lab • Built for learning and experimentation</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
+

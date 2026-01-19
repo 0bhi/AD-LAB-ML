@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat vs Dog Classification - ML Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <div class="noise-overlay"></div>
+    
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">⚡</span>
+            <span class="brand-text">ML Lab</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/classification" class="nav-link active">Classification</a>
+            <a href="/regression" class="nav-link">Regression</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div class="page-header">
+            <h1 class="page-title">
+                <span class="emoji-icon">🐱🐶</span>
+                Cat vs Dog Classification
+            </h1>
+            <p class="page-subtitle">Upload an image and let our ML models classify it</p>
+        </div>
+
+        <div class="classification-container">
+            <div class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <div class="upload-icon">📷</div>
+                            <p class="upload-text">Drag & drop an image here</p>
+                            <p class="upload-hint">or click to browse</p>
+                            <input type="file" id="imageInput" accept="image/*" hidden>
+                        </div>
+                        <div class="preview-container" id="previewContainer" style="display: none;">
+                            <img id="imagePreview" class="image-preview" alt="Preview">
+                            <button class="remove-btn" id="removeBtn">✕</button>
+                        </div>
+                    </div>
+
+                    <div class="model-selector">
+                        <label class="selector-label">Select Model</label>
+                        <div class="model-options">
+                            <button class="model-btn active" data-model="svm">SVM</button>
+                            <button class="model-btn" data-model="random_forest">Random Forest</button>
+                            <button class="model-btn" data-model="logistic_regression">Logistic Reg.</button>
+                            <button class="model-btn" data-model="cnn">CNN</button>
+                            <button class="model-btn" data-model="kmeans">K-means</button>
+                            <button class="model-btn all-btn" data-model="all">All Models</button>
+                        </div>
+                    </div>
+
+                    <button class="classify-btn" id="classifyBtn" disabled>
+                        <span class="btn-text">Classify Image</span>
+                        <span class="btn-loader" style="display: none;"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="results-card" id="resultsCard">
+                    <div class="results-placeholder" id="resultsPlaceholder">
+                        <div class="placeholder-icon">🔍</div>
+                        <p>Upload an image and select a model to see results</p>
+                    </div>
+                    
+                    <div class="results-content" id="resultsContent" style="display: none;">
+                        <h3 class="results-title">Classification Results</h3>
+                        <div id="singleResult" class="single-result" style="display: none;">
+                            <div class="result-animal" id="resultAnimal"></div>
+                            <div class="result-details">
+                                <div class="result-class" id="resultClass"></div>
+                                <div class="result-confidence">
+                                    <span class="confidence-label">Confidence:</span>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill" id="confidenceFill"></div>
+                                    </div>
+                                    <span class="confidence-value" id="confidenceValue"></span>
+                                </div>
+                                <div class="result-model" id="resultModel"></div>
+                            </div>
+                        </div>
+                        
+                        <div id="allResults" class="all-results" style="display: none;">
+                            <div class="results-grid" id="resultsGrid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-info">
+                    <h4>About the Models</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>SVM</strong>
+                            <p>Support Vector Machine with RBF kernel</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Random Forest</strong>
+                            <p>Ensemble of 100 decision trees</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Logistic Regression</strong>
+                            <p>Binary classification with sigmoid</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>CNN</strong>
+                            <p>Deep learning with 3 conv layers</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>K-means</strong>
+                            <p>Clustering-based classification</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/classification.js"></script>
+</body>
+</html>
+
